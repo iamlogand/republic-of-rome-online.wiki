@@ -4,7 +4,7 @@ How to setup a local development environment:
 2. Create a Python-3.8 virtual environment
 3. Install packages from `requirements.txt`
 4. Install Postgres-12
-5. Initialize the database by opening pgAdmin
+5. Initialize the database using pgAdmin
 6. Set the following environment variables in a `backend/.env` file:
    - `SECRET_KEY`
    - `DEBUG` (set this to `True`)
