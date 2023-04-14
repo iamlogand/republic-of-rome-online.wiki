@@ -1,4 +1,4 @@
-This guide is mainly aimed at Windows users, but the app runs on a Linux system in production, so it should be just as easy to get it running on Linux or MacOS.
+This guide is mainly aimed at Windows users, but the app runs on a Linux system in production, so it should be just as easy to get it running on Linux or macOS.
 
 ### Prerequisites
 
