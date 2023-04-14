@@ -1,12 +1,10 @@
 ### Prerequisites
 
 - Git is installed. This can be downloaded here: https://git-scm.com/downloads.
+
 - PostgreSQL 12 is installed. This can be downloaded here: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads.
 
   - When installing Postgres, you will be prompted to create a password for the `postgres` user. Remember this for later.
-- The PostgreSQL server is running.
-  - If you have just installed PostgreSQL, the server may not be running.
-  - On Windows, you can start the server via the Services program. In the list of local services, find one that has a name beginning with "postgresql" and start it with right click > Start. You can also (optionally) set the system to automatically start this service on startup with right click > Properties then change the "Startup type" to "Automatic".
 
 ### Steps
 
@@ -28,7 +26,12 @@
    - `RDS_HOSTNAME`
    - `RDS_PORT`
    - `FRONTEND_ORIGIN` (set this to `http://localhost:3000`)
-5. Run `migrate`, `createsuperuser` then `runserver` at `backend/`
-6. Set the following environment variable in a `frontend/.env` file:
+5. Ensure that the PostgreSQL server (a background service) is running.
+
+   - If you have just installed PostgreSQL, the server may not be running.
+   - On Windows, you can use Services.msc to check which services are running, manually start the server and configure automatic startup behaviour. Look for the service whose name begins with "postgresql". This guide covers basic usage: https://www.thewindowsclub.com/open-windows-services
+
+6. Run `migrate`, `createsuperuser` then `runserver` at `backend/`
+7. Set the following environment variable in a `frontend/.env` file:
    - `NEXT_PUBLIC_BACKEND_ORIGIN` (set this to `http://127.0.0.1:8000`)
-7. Run `npm i` then `npm run start` at `frontend/`
+8. Run `npm i` then `npm run start` at `frontend/`
