@@ -4,7 +4,7 @@ This guide is mainly aimed at Windows users, but the app runs on a Linux system 
 
 - Git is installed. This can be downloaded here: https://git-scm.com/downloads.
 
-- Python 3.8 is installed. This is the Python version that is used in production and it's recommended that you use the same version of the language in development. The latest version of 3.8 that was released with installers is 3.8.10, which can be downloaded here: https://www.python.org/downloads/release/python-3810/
+- Python 3.8 is installed. This is the Python version that is used in production and it's recommended that you use the same version of the language in development. The final regular maintenance release of Python 3.8 was 3.8.10, which can be downloaded here: https://www.python.org/downloads/release/python-3810/
 
 - PostgreSQL 12 is installed. This can be downloaded here: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads.
 
