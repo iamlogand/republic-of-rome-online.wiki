@@ -1,6 +1,21 @@
-How to setup a local development environment:
+### Prerequisites
 
-1. Clone this repository
+- You have a GitHub account.
+- Git is installed. This can be downloaded here: https://git-scm.com/downloads
+
+### Steps
+
+1. Clone this repository onto your local machine
+   - If you're not sure how to do this, here is one way:
+
+     1. Download GitHub Desktop from here: https://desktop.github.com/
+     2. Login to your account in GitHub Desktop
+     3. In your browser, go here: https://github.com/iamlogand/republic-of-rome-online
+     4. Click the "Code" dropdown
+     5. Click "Open with GitHub Desktop" then GitHub Desktop will open with a dialog titled "Clone a repository"
+     6. You can customise the local path, but this is optional
+     7. Click "Clone"
+
 2. Create a Python-3.8 virtual environment
 3. Install packages from `requirements.txt`
 4. Install Postgres-12
