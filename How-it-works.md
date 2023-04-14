@@ -1,5 +1,5 @@
 ### Frontend
-The frontend is a Next.js React application stored in the 'frontend' folder within the same GitHub repository as the backend. It is continuously deployed to the AWS Amplify hosting environment whenever changes are made to the 'frontend' folder in the main branch of the repository. Amplify is responsible for the deployment of the frontend, unlike the backend that uses a GitHub action.
+The frontend is a Next.js React application stored in the 'frontend' folder within the same GitHub repository as the backend. It is continuously deployed to the AWS Amplify hosting environment whenever changes are made to the 'frontend' folder in the main branch of the repository. Amplify is responsible for the deployment of the frontend.
 
 ### Backend
 The backend is a Django application stored in the 'backend' folder within the same GitHub repository as the frontend. Hosted on AWS Elastic Beanstalk, deployment is triggered by changes made to the 'backend' folder in the main branch. Unlike the frontend, backend deployment is performed by a GitHub action.
