@@ -1,14 +1,14 @@
-This guide is mainly aimed at Windows users, but the app runs on a Linux system in production, so it should be just as easy to get it running on Linux or macOS.
+This guide is mainly aimed at Windows users, but the app runs on Linux systems in production, so getting it running on Linux or macOS should be pretty straightforward.
 
 ### Prerequisites
 
 - Git is installed. This can be downloaded here: https://git-scm.com/downloads.
 
-- Python 3.8 is installed. This is the Python version that is used in production and it's recommended that you use the same version of the language in development. The final regular maintenance release of Python 3.8 was 3.8.10, which can be downloaded here: https://www.python.org/downloads/release/python-3810/
+- Python 3.8 is installed. This is the Python version that is used in production and it's recommended that you use the same version of the language in development. The final regular maintenance release of Python 3.8 was 3.8.10, which can be downloaded here: https://www.python.org/downloads/release/python-3810/.
 
 - PostgreSQL 12 is installed. This can be downloaded here: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads.
 
-  - When installing Postgres, you will be prompted to create a password for the `postgres` user. Remember this for later.
+  - When installing Postgres, you will be prompted to create a password for the `postgres` superuser. Remember this for later.
 
 ### Steps
 
@@ -20,28 +20,98 @@ This guide is mainly aimed at Windows users, but the app runs on a Linux system 
      2. Sign in to your account in GitHub Desktop.
      2. Follow this guide: https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository.
 
-2. Create a Python 3.8 virtual environment.
+2. Create a Python 3.8 virtual environment called `env` in the backend folder.
 
-3. Install packages from `requirements.txt`.
+   - This can be done by opening a terminal or command prompt in the backend folder and executing this command. Remember to replace `C:\Python\Python38\python` with the correct path to your Python 3.8 executable.
 
-4. Set the following environment variables in a `backend/.env` file:
-   - `SECRET_KEY`
-   - `DEBUG` (set this to `True`)
-   - `RDS_DB_NAME`
-   - `RDS_USERNAME`
-   - `RDS_PASSWORD`
-   - `RDS_HOSTNAME`
-   - `RDS_PORT`
-   - `FRONTEND_ORIGIN` (set this to `http://localhost:3000`)
+     ```
+     C:\Python\Python38\python -m venv env
+     ```
 
-5. Ensure that the PostgreSQL server (a background service) is running.
+3. Activate the virtual environment.
+
+   - Now that you've created a Python virtual environment, you must understand how to activate and deactivate it. To execute any Python commands in this project you will need to do so within the virtual environment. This guide covers activation and deactivation of the virtual environment: https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/.
+
+   - Remember to always activate your virtual environment in the backend folder. This is where you will execute all your Python commands.
+
+     **From here on out, every time this guide instructs you to enter a command starting with `python` or `pip`, it is implied that you should enter the command in the activated virtual environment in the backend folder.**
+
+   - Ensure that your virtual environment is using the correct version of Python by entering this command. The command should return `Python 3.8.1`.
+
+     ```
+     python --version
+     ```
+
+4. Update pip using this command.
+
+     ```
+     python -m pip install --upgrade pip
+     ```
+
+5. Install packages from `requirements.txt` using this command.
+
+     ```
+     pip install -r requirements.txt
+     ```
+
+6. In the backend folder, create a new file called `.env` with this content.
+
+   ```
+   SECRET_KEY=abc123
+   DEBUG=True
+   RDS_DB_NAME=postgres
+   RDS_USERNAME=postgres
+   RDS_PASSWORD=password
+   RDS_HOSTNAME=localhost
+   RDS_PORT=5432
+   FRONTEND_ORIGIN=http://localhost:3000
+   ```
+
+   - Remember to replace `password` with the password you created for the `postgres` superuser during PostgreSQL installation.
+
+7. Ensure that the PostgreSQL server (a background service) is running.
 
    - If you have just installed PostgreSQL, the server may not be running.
+
    - On Windows, you can use Services.msc to check which services are running, manually start the server and configure automatic startup behaviour. Look for the service whose name begins with "postgresql". This guide covers basic usage: https://www.thewindowsclub.com/open-windows-services
 
-6. Run `migrate`, `createsuperuser` then `runserver` at `backend/`
+8. Syncronize the database with Django's models and migrations using this command.
 
-7. Set the following environment variable in a `frontend/.env` file:
-   - `NEXT_PUBLIC_BACKEND_ORIGIN` (set this to `http://127.0.0.1:8000`)
+   ```
+   python manage.py migrate
+   ```
 
-8. Run `npm i` then `npm run start` at `frontend/`
+9. Create an application superuser with this command.
+
+   ```
+   python manage.py createsuperuser
+   ```
+
+   - You will need to provide a username and password. The email address is optional.
+
+10. Start the backend development server using this command.
+
+    ```
+    python manage.py runserver
+    ```
+
+    - Ensure that the backend server is running by visiting http://127.0.0.1:8000. If you are able to access the web browsable API and the Django admin portal, that means you have successfully setup up the backend.
+
+11. Now in the frontend folder, create a file called `.env` with this content.
+
+    ```
+    NEXT_PUBLIC_BACKEND_ORIGIN=127.0.0.1:8000
+    ```
+
+12. Install packages and start the frontend server using npm.
+
+    - In the frontend folder, open a terminal or command prompt and enter these commands. The first command installs required packages and the second command starts the frontend development server.
+
+      ```
+      npm install
+      ```
+      ```
+      npm run dev
+      ```
+
+    - Ensure that the frontend server is running by visiting http://localhost:3000. Login in using the credentials you provided in step 9. If that works, congratulations! You have successfully set up the Republic of Rome frontend and backend development servers on your local machine!
