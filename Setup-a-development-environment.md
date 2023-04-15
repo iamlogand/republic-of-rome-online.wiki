@@ -100,7 +100,7 @@ This guide is mainly aimed at Windows users, but the apps runs on Linux systems 
 11. Now in the frontend folder, create a file called `.env` with this content.
 
     ```
-    NEXT_PUBLIC_BACKEND_ORIGIN=127.0.0.1:8000
+    NEXT_PUBLIC_BACKEND_ORIGIN=http://127.0.0.1:8000
     ```
 
 12. Install packages and start the frontend server using npm.
