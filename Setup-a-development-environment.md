@@ -54,7 +54,7 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
      pip install -r requirements.txt
      ```
 
-6. In the backend folder, create a new file called `.env` with this content.
+6. In the backend folder, create a new file called `.env.local` with this content.
 
    ```
    SECRET_KEY=abc123
