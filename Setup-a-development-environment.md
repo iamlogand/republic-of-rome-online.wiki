@@ -54,7 +54,7 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
      pip install -r requirements.txt
      ```
 
-6. In the backend folder, create a new file called `.env.local` with this content.
+6. In the backend folder, create a new file called `.env` with this content.
 
    ```
    SECRET_KEY=abc123
@@ -97,7 +97,7 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
     - Ensure that the backend server is running by visiting http://127.0.0.1:8000. If you are able to access the web browsable API and the Django admin portal, that means you have successfully setup up the backend.
 
-11. Now in the frontend folder, create a file called `.env` with this content.
+11. Now in the frontend folder, create a file called `.env.local` with this content.
 
     ```
     NEXT_PUBLIC_BACKEND_ORIGIN=http://127.0.0.1:8000
