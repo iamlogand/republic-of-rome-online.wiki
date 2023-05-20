@@ -1,6 +1,8 @@
 This guide is mainly aimed at Windows users, but the frontend and backend apps both run on Linux systems in production, so getting it running on Linux or macOS should be pretty straightforward.
 
-### Prerequisites
+# How to setup a new local development environment
+
+## Prerequisites
 
 - Git is installed. This can be downloaded here: https://git-scm.com/downloads.
 
@@ -10,7 +12,7 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
   - When installing Postgres, you will be prompted to create a password for the `postgres` superuser. Remember this for later.
 
-### Steps
+## Steps
 
 1. Clone this repository.
 
@@ -19,6 +21,8 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
      1. Download GitHub Desktop from here: https://desktop.github.com/.
      2. Sign in to your account in GitHub Desktop.
      2. Follow this guide: https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository.
+
+#### Backend
 
 2. Create a Python 3.8 virtual environment called `env` in the backend folder.
 
@@ -97,6 +101,8 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
     - Ensure that the backend server is running by visiting http://127.0.0.1:8000. If you are able to access the web browsable API and the Django admin portal, that means you have successfully setup up the backend.
 
+#### Frontend
+
 11. Now in the frontend folder, create a file called `.env.local` with this content.
 
     ```
@@ -115,3 +121,35 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
       ```
 
     - Ensure that the frontend server is running by visiting http://localhost:3000. Login in using the credentials you provided in step 9. If that works, congratulations! You have successfully set up the Republic of Rome frontend and backend development servers on your local machine!
+
+# How to update an existing local development environment
+
+## Prerequisites
+
+- The steps in "How to setup a new local development environment" have been completed previously.
+
+## Steps
+
+#### Backend
+
+1. Update the backend by executing these commands in the backend folder, using the Python virtual environment.
+
+   - Install packages from `requirements.txt` using this command. 
+
+     ```
+     pip install -r requirements.txt
+     ```
+
+   - Syncronize the database with Django's models and migrations using this command. 
+
+     ```
+     python manage.py migrate
+     ```
+
+#### Frontend
+
+2. Update the frontend by executing this command in the frontend folder.
+
+   ```
+   npm install
+   ```
