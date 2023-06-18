@@ -6,7 +6,7 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
 - Git is installed. This can be downloaded here: https://git-scm.com/downloads.
 
-- Python 3.8 is installed. This is the Python version that is used in production and it's recommended that you use the same version of the language in development. The final regular maintenance release of Python 3.8 was 3.8.10, which can be downloaded here: https://www.python.org/downloads/release/python-3810/.
+- Python 3.11 is installed. This is the Python version that is used in production and it's recommended that you use the same version of the language in development. At the time of writing, the latest release of Python 3.11 is 3.11.4, which can be downloaded here: https://www.python.org/downloads/release/python-3114/.
 
 - PostgreSQL 12 is installed. This can be downloaded here: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads.
 
@@ -22,11 +22,11 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
      2. Sign in to your account in GitHub Desktop.
      2. Follow this guide: https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository.
 
-#### Backend
+#### [Backend]
 
-2. Create a Python 3.8 virtual environment called `env` in the backend folder.
+2. Create a Python 3.11 virtual environment called `env` in the backend folder.
 
-   - This can be done by opening a terminal or command prompt in the backend folder and executing this command. Remember to replace `C:\Python\Python38\python` with the correct path to your Python 3.8 executable.
+   - This can be done by opening a terminal or command prompt in the backend folder and executing this command. Remember to replace `C:\Python\Python38\python` with the correct path to your Python 3.11 executable.
 
      ```
      C:\Python\Python38\python -m venv env
@@ -40,7 +40,7 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
      **From here on out, every time this guide instructs you to enter a command starting with `python` or `pip`, it is implied that you should enter the command in the activated virtual environment in the backend folder.**
 
-   - Ensure that your virtual environment is using the correct version of Python by entering this command. The command should return `Python 3.8.1`.
+   - Ensure that your virtual environment is using the correct version of Python by entering this command. The command should return `Python 3.11.4`.
 
      ```
      python --version
@@ -101,7 +101,7 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
     - Ensure that the backend server is running by visiting http://127.0.0.1:8000. If you are able to access the web browsable API and the Django admin portal, that means you have successfully setup up the backend.
 
-#### Frontend
+#### [Frontend]
 
 11. Now in the frontend folder, create a file called `.env.local` with this content.
 
@@ -128,9 +128,13 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
 - The steps in "How to setup a new local development environment" have been completed previously.
 
+- The Python virtual environment has been upgraded to use the version of Python specified above.
+
+- Environment variable names and values are up to date.
+
 ## Steps
 
-#### Backend
+#### [Backend]
 
 1. Update the backend by executing these commands in the backend folder, using the Python virtual environment.
 
@@ -146,7 +150,7 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
      python manage.py migrate
      ```
 
-#### Frontend
+#### [Frontend]
 
 2. Update the frontend by executing this command in the frontend folder.
 
