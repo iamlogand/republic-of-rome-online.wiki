@@ -1,4 +1,4 @@
-This guide is mainly aimed at Windows users, but the frontend and backend apps both run on Linux systems in production, so getting it running on Linux or macOS should be pretty straightforward.
+This guide is mainly aimed at Windows users, but the frontend and backend apps both run on Linux systems in production, so getting it running on UNIX systems like Linux or macOS should be pretty straightforward.
 
 # How to setup a new local development environment
 
