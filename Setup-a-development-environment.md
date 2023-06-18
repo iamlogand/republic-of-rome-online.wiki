@@ -22,7 +22,7 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
      2. Sign in to your account in GitHub Desktop.
      2. Follow this guide: https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository.
 
-#### [Backend]
+#### Backend
 
 2. Create a Python 3.11 virtual environment called `env` in the backend folder.
 
@@ -101,7 +101,7 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
     - Ensure that the backend server is running by visiting http://127.0.0.1:8000. If you are able to access the web browsable API and the Django admin portal, that means you have successfully setup up the backend.
 
-#### [Frontend]
+#### Frontend
 
 11. Now in the frontend folder, create a file called `.env.local` with this content.
 
@@ -134,8 +134,6 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
 ## Steps
 
-#### [Backend]
-
 1. Update the backend by executing these commands in the backend folder, using the Python virtual environment.
 
    - Install packages from `requirements.txt` using this command. 
@@ -149,8 +147,6 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
      ```
      python manage.py migrate
      ```
-
-#### [Frontend]
 
 2. Update the frontend by executing this command in the frontend folder.
 
