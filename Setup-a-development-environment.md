@@ -63,7 +63,7 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
    ```
    SECRET_KEY=abc123
    DEBUG=True
-   RDS_DB_NAME=postgres
+   RDS_NAME=postgres
    RDS_USERNAME=postgres
    RDS_PASSWORD=password
    RDS_HOSTNAME=localhost
