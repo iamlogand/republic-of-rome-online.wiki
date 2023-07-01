@@ -12,6 +12,6 @@ The backend application runs in a Docker container with a Python runtime. Within
 
 The Django application runs alongside Daphne, which is a server responsible for managing HTTP and WebSocket connections (handed over by the NGINX server) and communicating with the Django application using the ASGI protocol. Django uses an extension called Channels to provide asynchronous functionality, which is essential for supporting WebSocket connections.
 
-Inside the same Docker container stack, is a second container that runs Redis. Redis is used as a message broker to allow communication between the coroutines that manage open WebSocket connections.
+Inside the same Docker container stack is a second container that runs Redis. Redis is used as a message broker to allow communication between the coroutines that manage open WebSocket connections.
 
 The backend also provides some web pages, which are mainly for administrative use. The Django admin portal is hosted at [api.roronline.com/admin](https://api.roronline.com/admin) and the web browsable API is hosted at [api.roronline.com/rorapp/api](https://api.roronline.com/rorapp/api). The backend uses the 'api' subdomain, while the frontend uses the 'www' subdomain.
