@@ -1,4 +1,4 @@
-All of Republic of Rome Online's infrastructure is hosted on AWS (Amazon Web Services). The roronline.com domain is registered and managed on Route 53. 
+All of Republic of Rome Online's infrastructure is hosted on AWS (Amazon Web Services). The [roronline.com](https://www.roronline.com) domain is registered and managed on AWS Route 53.
 
 ## Frontend
 The frontend is a Next.js React application. The source code for this application is stored in the 'frontend' folder within the same GitHub repository as the backend. It is continuously deployed to the AWS Amplify hosting environment whenever changes are made to the 'frontend' folder in the main branch of the repository. Amplify is responsible for the deployment of the frontend.
