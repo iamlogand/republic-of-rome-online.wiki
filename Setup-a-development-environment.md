@@ -12,6 +12,8 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
   - When installing Postgres, you will be prompted to create a password for the `postgres` superuser. Remember this for later.
 
+- Docker is installed.
+
 ## Steps
 
 1. Clone this repository.
@@ -62,13 +64,14 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
    ```
    SECRET_KEY=abc123
-   DEBUG=True
+   FRONTEND_ORIGIN=http://localhost:3000
    RDS_NAME=postgres
    RDS_USERNAME=postgres
    RDS_PASSWORD=password
    RDS_HOSTNAME=localhost
    RDS_PORT=5432
-   FRONTEND_ORIGIN=http://localhost:3000
+   REDIS_HOSTNAME=127.0.0.1
+   DEBUG=True
    ```
 
    - Remember to replace `password` with the password you created for the `postgres` superuser during PostgreSQL installation.
@@ -93,7 +96,13 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
    - You will need to provide a username and password. The email address is optional.
 
-10. Start the backend development server using this command.
+10. Start a redis instance inside a docker container using this command.
+
+    ```
+    docker run -p 6379:6379 -d redis:5
+    ```
+
+11. Start the backend development server using this command.
 
     ```
     python manage.py runserver
@@ -103,13 +112,14 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
 #### Frontend
 
-11. Now in the frontend folder, create a file called `.env.local` with this content.
+12. Now in the frontend folder, create a file called `.env.local` with this content.
 
     ```
-    NEXT_PUBLIC_BACKEND_ORIGIN=http://127.0.0.1:8000
+    NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/
+    NEXT_PUBLIC_WS_URL=ws://127.0.0.1:8000/ws/
     ```
 
-12. Install packages and start the frontend server using npm.
+13. Install packages and start the frontend server using npm.
 
     - In the frontend folder, open a terminal or command prompt and enter these commands. The first command installs required packages and the second command starts the frontend development server.
 
