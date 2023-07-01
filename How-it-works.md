@@ -8,7 +8,7 @@ The specific infrastructure used in the frontend server is heavily abstracted by
 ## Backend
 The backend is a Django application at it's core, with it's source code stored in the 'backend' folder within the same GitHub repository as the frontend. Hosted on AWS Elastic Beanstalk, deployment is triggered by changes made to the 'backend' folder in the main branch. Unlike the frontend, backend deployment is performed by a GitHub action.
 
-The backend application runs in a Docker container with a Python runtime. Within this container, the NGINX server is responsible for terminating SSL/TLS connections and passing the decrypted requests on to the Django/Daphne application. Django is used to provide a REST framework API and the application logic that sits between clients and the PostgreSQL database. The database is hosted on AWS RDS.
+The backend application runs in a Docker container with a Python runtime. Within this container, the NGINX server is responsible for terminating SSL/TLS connections and passing the decrypted requests on to the Django/Daphne application. Django is used to provide a REST framework API and the application logic that sits between clients and the PostgreSQL database. The database is hosted on Amazon RDS.
 
 The Django application runs alongside Daphne, which is a server responsible for managing HTTP and WebSocket connections (handed over by the NGINX server) and communicating with the Django application using the ASGI protocol. Django uses an extension called Channels to provide asynchronous functionality, which is essential for supporting WebSocket connections.
 
