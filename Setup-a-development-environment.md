@@ -96,7 +96,7 @@ This guide is mainly aimed at Windows users, but the frontend and backend apps b
 
    - You will need to provide a username and password. The email address is optional.
 
-10. Start a redis instance inside a docker container using this command.
+10. Start a Redis instance inside a docker container using this command.
 
     ```
     docker run -p 6379:6379 -d redis:5
