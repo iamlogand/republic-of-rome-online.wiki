@@ -1,4 +1,12 @@
+_If you attempted/completed these steps and you have any questions or feedback, please contact me at iamlogandavidson@gmail.com._
+
+### Operating system
+
 This guide is mainly aimed at Windows users, but the frontend and backend apps both run on Linux systems in production, so getting it running on UNIX systems like Linux or macOS should be pretty straightforward.
+
+### Visual Studio Code
+
+The project contains a Visual Studio Code workspace file called `roronline.code-workspace`. If you use VS Code as your editor, I recommend opening the project via the workspace rather than the folder.
 
 # How to setup a new local development environment
 
