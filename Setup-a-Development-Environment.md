@@ -14,13 +14,15 @@ The project contains a Visual Studio Code workspace file called `roronline.code-
 
 - Git is installed. This can be downloaded here: https://git-scm.com/downloads.
 
+- Node is installed. This can be downloaded here: https://nodejs.org/en/download.
+
+- Docker is installed. This can be downloaded here: https://docs.docker.com/get-docker/.
+
 - Python 3.11 is installed. This is the Python version that is used in production and it's recommended that you use the same version of the language in development. At the time of writing, the latest release of Python 3.11 is 3.11.4, which can be downloaded here: https://www.python.org/downloads/release/python-3114/.
 
 - PostgreSQL 12 is installed. This can be downloaded here: https://www.enterprisedb.com/downloads/postgres-postgresql-downloads.
 
   - When installing Postgres, you will be prompted to create a password for the `postgres` superuser. Remember this for later.
-
-- Docker is installed.
 
 ## Steps
 
