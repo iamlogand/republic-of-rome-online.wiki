@@ -74,7 +74,6 @@ The project contains a Visual Studio Code workspace file called `roronline.code-
 
    ```
    SECRET_KEY=abc123
-   FRONTEND_ORIGIN=http://localhost:3000
    RDS_NAME=postgres
    RDS_USERNAME=postgres
    RDS_PASSWORD=password
