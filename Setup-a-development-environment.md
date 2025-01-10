@@ -122,11 +122,10 @@ The project contains a Visual Studio Code workspace file called `roronline.code-
 
 #### Frontend
 
-12. Now in the frontend folder, create a file called `.env.local` with this content.
+12. Now in the frontend folder, create a file called `.env` with this content.
 
     ```
-    NEXT_PUBLIC_API_URL=http://127.0.0.1:8000/api/
-    NEXT_PUBLIC_WS_URL=ws://127.0.0.1:8000/ws/
+    BACKEND_URL=http://127.0.0.1:8000/
     ```
 
 13. Install packages and start the frontend server using npm.
