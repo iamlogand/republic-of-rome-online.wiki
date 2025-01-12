@@ -24,6 +24,8 @@ The project contains a Visual Studio Code workspace file called `roronline.code-
 
   - When installing Postgres, you will be prompted to create a password for the `postgres` superuser. Remember this for later.
 
+- You have a Google account and access to Google Cloud Platform.
+
 ## Steps
 
 1. Clone this repository.
@@ -70,48 +72,80 @@ The project contains a Visual Studio Code workspace file called `roronline.code-
      pip install -r requirements.txt
      ```
 
-6. In the backend folder, create a new file called `.env` with this content.
+6. Create a Google Auth Platform client for Google authentication.
+    
+   - In the Google Cloud Platform online management console, create a new project then navigate to Google Auth Platform.
+   - Configure Google Auth Platform by creating a new app named "Republic of Rome Online".
+   - In the Data Access tab, add scopes for `./auth/userinfo.email`, `./auth/userinfo.profile` and `openid`.
+   - In the Clients tab, create a new client with the following settings:
+
+     ```
+     Application type: Web application
+     Name: Local development web client
+
+     Authorized JavaScript origins
+     URIs 1: http://localhost:8000
+     URIs 2: http://127.0.0.1:8000
+     URIs 3: http://localhost:3000
+     URIs 4: http://127.0.0.1:3000
+
+     Authorized redirect URIs
+     URIs 1: http://localhost:8000/accounts/google/login/callback
+     URIs 2: http://127.0.0.1:8000/accounts/google/login/callback
+     URIs 3: http://localhost:3000/auth/callback
+     URIs 4: http://127.0.0.1:3000/auth/callback
+     ```
+   - Take note of the Client ID and Client secret.
+
+7. In the backend folder, create a new file called `.env` with this content.
 
    ```
-   SECRET_KEY=abc123
-   RDS_NAME=postgres
-   RDS_USERNAME=postgres
-   RDS_PASSWORD=password
-   RDS_HOSTNAME=localhost
-   RDS_PORT=5432
-   REDIS_HOSTNAME=127.0.0.1
+   ALLOWED_HOSTS=localhost,127.0.0.1
+   FRONTEND_ORIGINS=http://127.0.0.1:3000,http://localhost:3000
    DEBUG=True
+   RDS_HOSTNAME=localhost
+   RDS_NAME=postgres
+   RDS_PASSWORD=rdspassword
+   RDS_PORT=5432
+   RDS_USERNAME=postgres
+   REDIS_HOSTNAME=127.0.0.1
+   DJANGO_SETTINGS_MODULE=rorsite.settings
+   SECRET_KEY=abc123
+   SOCIALACCOUNT_GOOGLE_CLIENT_ID=googleclientid
+   SOCIALACCOUNT_GOOGLE_SECRET=googlesecret
    ```
 
-   - Remember to replace `password` with the password you created for the `postgres` superuser during PostgreSQL installation.
+   - Replace `rdspassword` with the password you created for the `postgres` superuser during PostgreSQL installation.
+   - Replace `googleclientid` with the client ID for your Google Auth Platform client.
+   - Replace `googlesecret` with the secret for your Google Auth Platform client.
 
-7. Ensure that the PostgreSQL server (a background service) is running.
+8. Ensure that the PostgreSQL server (a background service) is running.
 
    - If you have just installed PostgreSQL, the server may not be running.
 
    - On Windows, you can use Services.msc to check which services are running, manually start the server and configure automatic startup behaviour. Look for the service whose name begins with "postgresql". This guide covers basic usage: https://www.thewindowsclub.com/open-windows-services
 
-8. Syncronize the database with Django's models and migrations using this command.
+9. Syncronize the database with Django's models and migrations using this command.
 
    ```
    python manage.py migrate
    ```
 
-9. Create an application superuser with this command.
+10. Create an application superuser with this command.
 
-   ```
-   python manage.py createsuperuser
-   ```
+    ```
+    python manage.py createsuperuser
+    ```
 
-   - You will need to provide a username and password. The email address is optional.
+    - You will need to provide a username and password. The email address is optional.
 
-10. Start a Redis instance inside a docker container using this command.
+11. Start a Redis instance inside a docker container using this command.
 
     ```
     docker run -p 6379:6379 -d redis:5
     ```
 
-11. Start the backend development server using this command.
+12. Start the backend development server using this command.
 
     ```
     python manage.py runserver
@@ -121,13 +155,13 @@ The project contains a Visual Studio Code workspace file called `roronline.code-
 
 #### Frontend
 
-12. Now in the frontend folder, create a file called `.env` with this content.
+13. Now in the frontend folder, create a file called `.env` with this content.
 
     ```
     BACKEND_URL=http://127.0.0.1:8000/
     ```
 
-13. Install packages and start the frontend server using npm.
+14. Install packages and start the frontend server using npm.
 
     - In the frontend folder, open a terminal or command prompt and enter these commands. The first command installs required packages and the second command starts the frontend development server.
 
