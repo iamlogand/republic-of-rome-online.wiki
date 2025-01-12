@@ -83,18 +83,11 @@ The project contains a Visual Studio Code workspace file called `roronline.code-
      Application type: Web application
      Name: Local development web client
 
-     Authorized JavaScript origins
-     URIs 1: http://localhost:8000
-     URIs 2: http://127.0.0.1:8000
-     URIs 3: http://localhost:3000
-     URIs 4: http://127.0.0.1:3000
-
-     Authorized redirect URIs
-     URIs 1: http://localhost:8000/accounts/google/login/callback
-     URIs 2: http://127.0.0.1:8000/accounts/google/login/callback
-     URIs 3: http://localhost:3000/auth/callback
-     URIs 4: http://127.0.0.1:3000/auth/callback
+     Authorized redirect URIs:
+     URIs 1: http://localhost:8000/accounts/google/login/callback/
+     URIs 2: http://127.0.0.1:8000/accounts/google/login/callback/
      ```
+
    - Take note of the Client ID and Client secret.
 
 7. In the backend folder, create a new file called `.env` with this content.
