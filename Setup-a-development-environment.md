@@ -93,8 +93,8 @@ The project contains a Visual Studio Code workspace file called `roronline.code-
 7. In the backend folder, create a new file called `.env` with this content.
 
    ```
-   ALLOWED_HOSTS=localhost,127.0.0.1
-   FRONTEND_ORIGINS=http://127.0.0.1:3000,http://localhost:3000
+   ALLOWED_HOSTS=127.0.0.1
+   FRONTEND_ORIGINS=http://127.0.0.1:3000
    DEBUG=True
    RDS_HOSTNAME=localhost
    RDS_NAME=postgres
@@ -106,6 +106,7 @@ The project contains a Visual Studio Code workspace file called `roronline.code-
    SECRET_KEY=abc123
    SOCIALACCOUNT_GOOGLE_CLIENT_ID=googleclientid
    SOCIALACCOUNT_GOOGLE_SECRET=googlesecret
+   PARENT_DOMAIN=127.0.0.1
    ```
 
    - Replace `rdspassword` with the password you created for the `postgres` superuser during PostgreSQL installation.
