@@ -1,6 +1,6 @@
 ### Below minimum force → Risky command
 
-Players no longer need to do the math themselves, so it makes sense to change this to something more thematic.
+Players no longer need to do the combat calculations themselves, so it makes sense to change this to something more thematic.
 
 ### Drought → Famine
 
