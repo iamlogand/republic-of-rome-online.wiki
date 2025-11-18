@@ -14,7 +14,7 @@ This adaptation is based on the Valley Games Living Rules v1.07A, which is proba
 
 When a presiding magistrate wants to propose deploying forces or recalling forces that results in a commander fighting a war below minimum force, their consent is required. However, the rules don't specify whether the player making the proposal asks for consent publically or privately. I decided to make this interaction public for all players to see.
 
-When a player refuses command due to minimum force constraints, the would-be proposal doesn't count as a rejected proposal because it was never actually put to the senate for a vote. This allows the presiding magistrate to ask that player for consent again and again if they want.
+When a player refuses command due to minimum force constraints, the would-be proposal doesn't count as a rejected proposal because it was never actually put to the senate for a vote. This allows the presiding magistrate to repeatedly ask that player for their consent to the same would-be proposal.
 
 ## Combat phase
 
