@@ -1,5 +1,3 @@
-This page is a work in progress
-
 Republic of Rome Online is a React web application with a Django-based backend server. The server is does most of the heavy lifting - it's responsible for storing, updating and propagating game state, where game state refers to things like the current phase, the senators in each faction, and the location of Rome's active forces. The web application's job is to facilitate user interaction, and is generally not trusted by the server or given any real responsibility.
 
 The main gameplay loop is centred around players taking actions, such as transferring money to another faction, attempting to attract a knight, or voting "yea" for the current proposal. These actions modify game state.
