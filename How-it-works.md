@@ -8,7 +8,7 @@ Game state can also be modified by non-player-driven procedures, such as wars in
 
 To keep things organized and consistent, all actions and effects are structured as command objects, see the [command pattern](https://en.wikipedia.org/wiki/Command_pattern). Each command object is centrally referenced in the action registry or the effect registry.
 
-### Action lifecycle
+### The action lifecycle
 
 Before a player can perform an action, they need to know what types of actions they can perform, and how they can configure each available action. As an example, let's take the action where a player attempts to attracts a knight. This action can only be performed during the forum phase, and by the player who has the current initiative. It involves selecting a senator and deciding how much money to invest.
 
