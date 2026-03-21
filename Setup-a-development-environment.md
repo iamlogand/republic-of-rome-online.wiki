@@ -38,19 +38,17 @@ The project contains a Visual Studio Code workspace file called `roronline.code-
 
 #### Backend
 
-2. Create a Python 3.11 virtual environment called `venv` in the backend folder.
+2. Create a Python 3.11 virtual environment called `venv` in the repo root.
 
-   - This can be done by opening a terminal or command prompt in the backend folder and executing this command. Remember to replace `C:\Python\Python38\python` with the correct path to your Python 3.11 executable.
+   - This can be done by opening a terminal or command prompt in the repo root and executing this command. Remember to replace `C:\Python\Python38\python` with the correct path to your Python 3.11 executable.
 
      ```
      C:\Python\Python38\python -m venv venv
      ```
 
-3. Activate the virtual environment.
+3. Activate the virtual environment in the backend folder.
 
    - Now that you've created a Python virtual environment, you must understand how to activate and deactivate it. To execute any Python commands in this project you will need to do so within the virtual environment. This guide covers activation and deactivation of the virtual environment: https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/.
-
-   - Remember to always activate your virtual environment in the backend folder. This is where you will execute all your Python commands.
 
      **From here on out, every time this guide instructs you to enter a command starting with `python` or `pip`, it is implied that you should enter the command in the activated virtual environment in the backend folder.**
 
